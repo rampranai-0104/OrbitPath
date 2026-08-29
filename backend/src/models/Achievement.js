@@ -1,61 +1,41 @@
 const mongoose = require('mongoose');
 
-const achievementSchema = new mongoose.Schema(
-  {
-    studentId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Student',
-      required: true,
-      index: true,
+const AchievementSchema = new mongoose.Schema({
+    student: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Student',
+        required: [true, "Student is required"]
     },
     title: {
-      type: String,
-      required: true,
+        type: String,
+        required: [true, "Achievement title is required"]
     },
     description: {
-      type: String,
-      required: false,
+        type: String
     },
     category: {
-      type: String,
-      enum: [
-        'ACADEMIC',
-        'SPORTS',
-        'TECHNICAL',
-        'LEADERSHIP',
-        'VOLUNTEERING',
-        'COMPETITION',
-        'CERTIFICATION',
-        'OTHER',
-      ],
-      required: true,
-      index: true,
+        type: String,
+        enum: ["ACADEMIC", "SPORTS", "TECHNICAL", "LEADERSHIP", "VOLUNTEERING", "COMPETITION", "CERTIFICATION", "OTHER"],
+        required: [true, "Category is required"]
     },
     date: {
-      type: Date,
-      required: false,
+        type: Date,
+        default: Date.now
     },
     organization: {
-      type: String,
-      required: false,
+        type: String
     },
     certificateUrl: {
-      type: String,
-      required: false,
-      validate: {
-        validator: function (v) {
-          return !v || /^https?:\/\/.+/.test(v);
-        },
-        message: 'Invalid URL format',
-      },
+        type: String
     },
-  },
-  {
-    timestamps: true,
-  }
-);
+    createdAt: {
+        type: Date,
+        default: Date.now
+    },
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    }
+}, { timestamps: true });
 
-// Index for student queries
-achievementSchema.index({ studentId: 1, category: 1 });
-
-module.exports = mongoose.model('Achievement', achievementSchema);
+module.exports = mongoose.model("Achievement", AchievementSchema);

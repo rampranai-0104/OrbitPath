@@ -1,4 +1,4 @@
-# OrbitPath Coordinator API Documentation
+# OrbitPath Coordinator & Shared API Documentation
 
 ## Base URL
 `http://localhost:6677/api`
@@ -7,22 +7,57 @@
 Protected routes require a Bearer token in the `Authorization` header:
 `Authorization: Bearer <JWT_TOKEN>`
 
+Roles: `coordinator`, `student`
+
 ---
 
 ## Endpoint Reference
 
-### Auth
-- **POST** `/auth/login`: Login coordinator user
-- **GET** `/auth/me`: Get current coordinator profile
-- **POST** `/auth/logout`: Clear auth token
+### Auth & Password Setup (Shared)
+- **POST** `/auth/login`: Login user (Coordinator or Student). Pending unactivated students are rejected until their password is set.
+- **POST** `/auth/set-password`: Student sets password using the secure email activation token (`{ token, newPassword }`). Activates the account and invalidates the token.
+- **POST** `/auth/activate`: Alias for `/auth/set-password`.
+- **GET** `/auth/me`: Get current authenticated user profile (populated according to role).
+- **POST** `/auth/logout`: Clear auth token / cookie.
 
-### Coordinator
+### Coordinator Bulk Student Onboarding (Coordinator Only)
+- **POST** `/coordinators/import/students` (or `/import/students`):
+  - **Auth**: Coordinator JWT required (`authMiddleware` + `authorizeRoles('coordinator')`).
+  - **Content-Type**: `multipart/form-data`
+  - **Field**: `file` (`.csv`, `.xlsx`, `.xls` up to 10MB).
+  - **Workflow**:
+    - Validates file format, non-empty rows, and required fields (`rollNo`, `name`/`firstName`, `email`).
+    - Checks in-file duplicates and existing MongoDB Atlas records for email and roll number.
+    - Creates `User` (`role: 'student'`, `accountStatus: 'pending'`, `isActive: false`, secure SHA-256 hashed activation token, 24h expiry).
+    - Creates `Student` linked to User via `user` and `userId`, assigned to coordinator and learning center.
+    - Automatic rollback: if Student creation fails, User is rolled back so no orphan accounts exist.
+    - Dispatches password setup email with frontend reset link (`${FRONTEND_URL}/set-password?token=${rawToken}`).
+  - **Response**:
+    ```json
+    {
+      "success": true,
+      "summary": {
+        "total": 50,
+        "created": 46,
+        "skipped": 4,
+        "emailsSent": 46,
+        "emailFailures": 0
+      },
+      "errors": [
+        {
+          "row": 12,
+          "email": "existing@example.com",
+          "rollNo": "STU1001",
+          "reason": "Email already exists"
+        }
+      ]
+    }
+    ```
+
+### Coordinator Management
 - **GET** `/coordinator/profile`: Get profile and assigned students
-- **GET** `/coordinator/students`: List assigned students
+- **GET** `/coordinator/students`: List assigned students (supports query filtering: `riskLevel`, `grade`, `section`, `minAttendance`, `maxAttendance`, `minMarks`, `maxMarks`, `search`, `sortBy`)
 - **GET** `/coordinator/students/:id`: Get detailed info for a single student
-
-### Bulk Import (Multer)
-- **POST** `/import/students`: Upload CSV or Excel file (`file` field) to register students in bulk
 
 ### Dashboard
 - **GET** `/dashboard/stats`: Retrieve aggregate metrics (risk counts, pending followups, recent interactions)
@@ -54,8 +89,8 @@ Protected routes require a Bearer token in the `Authorization` header:
 
 ### Performance & Analytics
 - **GET** `/performance/student/:studentId`: Fetch student performance breakdown
-- **GET** `/performance/center/:centerId`: Fetch learning center overview stats
+- **GET** `/performance/center/:centerId`: Fetch learning center overview stats (Public)
 
-### Opportunities
-- **GET** `/opportunities`: List created scholarships / opportunities
-- **POST** `/opportunities`: Create new opportunity
+### Opportunities & Scholarships
+- **GET** `/opportunities`: Public catalog of scholarships / opportunities
+- **POST** `/opportunities`: Create new opportunity (Coordinator only)

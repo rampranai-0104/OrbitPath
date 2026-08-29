@@ -10,14 +10,29 @@ const UserSchema = new mongoose.Schema({
     },
     password: {
         type: String,
-        required: [true, "Password is required"],
         minlength: 8,
-        select: false  // Don't return password by default
+        select: false,
+        required: function () {
+            return this.accountStatus === 'active';
+        }
     },
     role: {
         type: String,
-        enum: ["student", "coordinator"],  // ONLY two roles
+        enum: ["student", "coordinator"],
         required: true
+    },
+    accountStatus: {
+        type: String,
+        enum: ["pending", "active", "suspended"],
+        default: "active"
+    },
+    activationToken: {
+        type: String,
+        select: false
+    },
+    activationExpires: {
+        type: Date,
+        select: false
     },
     isActive: {
         type: Boolean,

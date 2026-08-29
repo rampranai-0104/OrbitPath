@@ -1,41 +1,31 @@
 const mongoose = require('mongoose');
 
-const skillSchema = new mongoose.Schema(
-  {
+const SkillSchema = new mongoose.Schema({
     name: {
-      type: String,
-      required: true,
-      unique: true,
-      index: true,
+        type: String,
+        required: [true, "Skill name is required"],
+        unique: true
     },
     category: {
-      type: String,
-      enum: [
-        'COMMUNICATION',
-        'TECHNICAL',
-        'LEADERSHIP',
-        'ACADEMIC',
-        'PROFESSIONAL',
-        'PERSONAL',
-        'LANGUAGES',
-        'OTHER',
-      ],
-      required: true,
-      index: true,
+        type: String,
+        enum: ["COMMUNICATION", "TECHNICAL", "LEADERSHIP", "ACADEMIC", "PROFESSIONAL", "PERSONAL", "LANGUAGES", "OTHER"],
+        required: [true, "Category is required"]
     },
     description: {
-      type: String,
-      required: false,
+        type: String
     },
     isActive: {
-      type: Boolean,
-      default: true,
-      index: true,
+        type: Boolean,
+        default: true
     },
-  },
-  {
-    timestamps: true,
-  }
-);
+    createdAt: {
+        type: Date,
+        default: Date.now
+    },
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    }
+}, { timestamps: true });
 
-module.exports = mongoose.model('Skill', skillSchema);
+module.exports = mongoose.model("Skill", SkillSchema);

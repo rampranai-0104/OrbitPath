@@ -1,47 +1,42 @@
 const mongoose = require('mongoose');
 
-const supportRequestSchema = new mongoose.Schema(
-  {
-    studentId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Student',
-      required: true,
-      index: true,
+const SupportRequestSchema = new mongoose.Schema({
+    student: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Student',
+        required: [true, "Student is required"]
     },
     category: {
-      type: String,
-      enum: ['ACADEMIC', 'CAREER', 'FINANCIAL', 'PERSONAL', 'TECHNICAL', 'COLLEGE', 'OTHER'],
-      required: true,
-      index: true,
+        type: String,
+        enum: ["ACADEMIC", "CAREER", "FINANCIAL", "PERSONAL", "TECHNICAL", "COLLEGE", "OTHER"],
+        required: [true, "Category is required"]
     },
     subject: {
-      type: String,
-      required: true,
+        type: String,
+        required: [true, "Subject is required"]
     },
     description: {
-      type: String,
-      required: true,
+        type: String,
+        required: [true, "Description is required"]
     },
     priority: {
-      type: String,
-      enum: ['LOW', 'MEDIUM', 'HIGH'],
-      default: 'MEDIUM',
-      index: true,
+        type: String,
+        enum: ["LOW", "MEDIUM", "HIGH"],
+        default: "MEDIUM"
     },
     status: {
-      type: String,
-      enum: ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'],
-      default: 'OPEN',
-      index: true,
+        type: String,
+        enum: ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"],
+        default: "OPEN"
     },
-  },
-  {
-    timestamps: true,
-  }
-);
+    createdAt: {
+        type: Date,
+        default: Date.now
+    },
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    }
+}, { timestamps: true });
 
-// Index for common queries
-supportRequestSchema.index({ studentId: 1, status: 1 });
-supportRequestSchema.index({ studentId: 1, createdAt: -1 });
-
-module.exports = mongoose.model('SupportRequest', supportRequestSchema);
+module.exports = mongoose.model("SupportRequest", SupportRequestSchema);

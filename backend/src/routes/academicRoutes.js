@@ -1,36 +1,23 @@
 const express = require('express');
-const router = express.Router();
-const academicController = require('../controllers/academicController');
-const { validateAcademicRecord, handleValidationErrors } = require('../validators/academicValidator');
+const authMiddleware = require('../middleware/authMiddleware');
 
-/**
- * NOTE: These routes require authentication and STUDENT role.
- * TODO: Apply authMiddleware and roleMiddleware once implemented by team
- * Pattern: router.get('/route', authMiddleware, roleMiddleware(['STUDENT']), controller)
- */
+const {
+    getMyAcademicRecords,
+    getMyAcademicRecordById,
+    createAcademicRecord,
+    updateAcademicRecord
+} = require('../controllers/academicController');
 
-/**
- * Get authenticated student's academic records
- * GET /api/academics/me
- */
-router.get('/me', academicController.getMyAcademicRecords);
+const {
+    validateAcademicRecord,
+    handleValidationErrors
+} = require('../validators/academicValidator');
 
-/**
- * Get specific academic record by ID
- * GET /api/academics/me/:id
- */
-router.get('/me/:id', academicController.getMyAcademicRecordById);
+const route = express.Router();
 
-/**
- * Create academic record (student self-submission)
- * POST /api/academics
- */
-router.post('/', validateAcademicRecord, handleValidationErrors, academicController.createAcademicRecord);
+route.get("/me", authMiddleware, getMyAcademicRecords);
+route.get("/me/:id", authMiddleware, getMyAcademicRecordById);
+route.post("/", authMiddleware, validateAcademicRecord, handleValidationErrors, createAcademicRecord);
+route.put("/:id", authMiddleware, validateAcademicRecord, handleValidationErrors, updateAcademicRecord);
 
-/**
- * Update academic record
- * PUT /api/academics/:id
- */
-router.put('/:id', validateAcademicRecord, handleValidationErrors, academicController.updateAcademicRecord);
-
-module.exports = router;
+module.exports = route;

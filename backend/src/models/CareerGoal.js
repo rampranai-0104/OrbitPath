@@ -1,56 +1,47 @@
 const mongoose = require('mongoose');
 
-const careerGoalSchema = new mongoose.Schema(
-  {
-    studentId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Student',
-      required: true,
-      index: true,
+const CareerGoalSchema = new mongoose.Schema({
+    student: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Student',
+        required: [true, "Student is required"]
     },
     targetCareer: {
-      type: String,
-      required: true,
+        type: String,
+        required: [true, "Target career is required"]
     },
     targetField: {
-      type: String,
-      required: false,
+        type: String
     },
     targetDegree: {
-      type: String,
-      required: false,
+        type: String
     },
     targetCollege: {
-      type: String,
-      required: false,
+        type: String
     },
     graduationYear: {
-      type: Number,
-      required: false,
+        type: Number
     },
     motivation: {
-      type: String,
-      required: false,
+        type: String
     },
-    requiredSkills: [
-      {
+    requiredSkills: [{
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Skill',
-      },
-    ],
+        ref: 'Skill'
+    }],
     status: {
-      type: String,
-      enum: ['PLANNING', 'IN_PROGRESS', 'ACHIEVED', 'PAUSED'],
-      default: 'PLANNING',
-      index: true,
+        type: String,
+        enum: ["PLANNING", "IN_PROGRESS", "ACHIEVED", "PAUSED"],
+        default: "PLANNING"
     },
-  },
-  {
-    timestamps: true,
-  }
-);
+    createdAt: {
+        type: Date,
+        default: Date.now
+    },
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    }
+}, { timestamps: true });
 
-// Index for student queries
-careerGoalSchema.index({ studentId: 1, status: 1 });
-
-module.exports = mongoose.model('CareerGoal', careerGoalSchema);
+module.exports = mongoose.model("CareerGoal", CareerGoalSchema);

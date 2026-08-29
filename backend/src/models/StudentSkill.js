@@ -1,48 +1,42 @@
 const mongoose = require('mongoose');
 
-const studentSkillSchema = new mongoose.Schema(
-  {
-    studentId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Student',
-      required: true,
-      index: true,
+const StudentSkillSchema = new mongoose.Schema({
+    student: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Student',
+        required: [true, "Student is required"]
     },
-    skillId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Skill',
-      required: true,
-      index: true,
+    skill: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Skill',
+        required: [true, "Skill is required"]
     },
     level: {
-      type: String,
-      enum: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'EXPERT'],
-      default: 'BEGINNER',
-      required: true,
+        type: String,
+        enum: ["BEGINNER", "INTERMEDIATE", "ADVANCED", "EXPERT"],
+        default: "BEGINNER"
     },
     score: {
-      type: Number,
-      required: false,
-      min: 0,
-      max: 100,
+        type: Number,
+        default: 0
     },
     evidence: {
-      type: String,
-      required: false,
+        type: String
     },
     lastAssessedAt: {
-      type: Date,
-      required: false,
+        type: Date,
+        default: Date.now
     },
-  },
-  {
-    timestamps: true,
-  }
-);
+    createdAt: {
+        type: Date,
+        default: Date.now
+    },
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    }
+}, { timestamps: true });
 
-// Ensure unique combination of studentId and skillId
-studentSkillSchema.index({ studentId: 1, skillId: 1 }, { unique: true });
-studentSkillSchema.index({ studentId: 1 });
-studentSkillSchema.index({ skillId: 1 });
+StudentSkillSchema.index({ student: 1, skill: 1 }, { unique: true });
 
-module.exports = mongoose.model('StudentSkill', studentSkillSchema);
+module.exports = mongoose.model("StudentSkill", StudentSkillSchema);

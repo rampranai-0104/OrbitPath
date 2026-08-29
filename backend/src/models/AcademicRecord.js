@@ -1,119 +1,66 @@
 const mongoose = require('mongoose');
 
-const subjectSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-  },
-  marksObtained: {
-    type: Number,
-    min: 0,
-  },
-  maxMarks: {
-    type: Number,
-    min: 0,
-  },
-  marks: {
-    type: Number,
-    min: 0,
-    max: 100,
-  },
-  grade: {
-    type: String,
-    enum: ['A+', 'A', 'B+', 'B', 'C+', 'C', 'D', 'F'],
-    required: false,
-  },
+const SubjectSchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: [true, "Subject name is required"]
+    },
+    marksObtained: {
+        type: Number,
+        required: true
+    },
+    maxMarks: {
+        type: Number,
+        default: 100
+    },
+    grade: {
+        type: String,
+        enum: ["A+", "A", "B+", "B", "C+", "C", "D", "F"]
+    }
 });
 
-const academicRecordSchema = new mongoose.Schema(
-  {
-    // Student references (support both from different branches)
+const AcademicRecordSchema = new mongoose.Schema({
     student: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Student',
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Student',
+        required: [true, "Student is required"]
     },
-    studentId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Student',
-      required: true,
-      index: true,
-    },
-
-    // Academic period information
     term: {
-      type: String,
-      required: false,
+        type: String,
+        required: [true, "Term is required"]
     },
     academicYear: {
-      type: String,
-      required: true,
+        type: String,
+        required: [true, "Academic year is required"]
     },
-    className: {
-      type: String,
-      required: false,
-    },
-    institution: {
-      type: String,
-      required: false,
-    },
-
-    // Subject details
-    subjects: [subjectSchema],
-
-    // Overall marks and performance metrics
+    subjects: [SubjectSchema],
     totalMarks: {
-      type: Number,
-      required: false,
+        type: Number
     },
     maxTotalMarks: {
-      type: Number,
-      required: false,
+        type: Number
     },
     percentage: {
-      type: Number,
-      required: false,
-      min: 0,
-      max: 100,
+        type: Number
     },
     gpa: {
-      type: Number,
-      required: false,
+        type: Number
     },
-
-    // Attendance and other metrics
     attendance: {
-      type: Number,
-      required: false,
-      min: 0,
-      max: 100,
-    },
-
-    // Additional information
-    achievements: {
-      type: [String],
-      default: [],
+        type: Number,
+        default: 100
     },
     remarks: {
-      type: String,
-      required: false,
+        type: String
     },
-
-    // Audit trail
-    recordedBy: {
-      type: mongoose.Schema.Types.ObjectId,
-      // Will reference User model once shared authentication is implemented
-      required: false,
+    createdAt: {
+        type: Date,
+        default: Date.now
     },
-  },
-  {
-    timestamps: true,
-  }
-);
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    }
+}, { timestamps: true });
 
-// Indexes for common queries
-academicRecordSchema.index({ studentId: 1, academicYear: 1 });
-academicRecordSchema.index({ student: 1, academicYear: 1 });
-academicRecordSchema.index({ studentId: 1 });
-academicRecordSchema.index({ student: 1 });
-
-module.exports = mongoose.model('AcademicRecord', academicRecordSchema);
+module.exports = mongoose.model("AcademicRecord", AcademicRecordSchema);

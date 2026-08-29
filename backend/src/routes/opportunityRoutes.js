@@ -11,10 +11,13 @@ const {
 
 const route = express.Router();
 
+// Publicly viewable opportunities
+route.get("/", getOpportunities);
+route.get("/:id", getOpportunityById);
+
+// Coordinator only operations (Protected by authMiddleware)
 route.post("/add", authMiddleware, createOpportunity);
 route.post("/", authMiddleware, createOpportunity);
-route.get("/", authMiddleware, getOpportunities);
-route.get("/:id", authMiddleware, getOpportunityById);
 route.put("/:id", authMiddleware, updateOpportunityById);
 route.delete("/:id", authMiddleware, deleteOpportunityById);
 

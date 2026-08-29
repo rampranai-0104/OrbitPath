@@ -1,36 +1,23 @@
 const express = require('express');
-const router = express.Router();
-const achievementController = require('../controllers/achievementController');
-const { validateAchievement, handleValidationErrors } = require('../validators/achievementValidator');
+const authMiddleware = require('../middleware/authMiddleware');
 
-/**
- * NOTE: These routes require authentication and STUDENT role.
- * TODO: Apply authMiddleware and roleMiddleware once implemented by team
- * Pattern: router.get('/route', authMiddleware, roleMiddleware(['STUDENT']), controller)
- */
+const {
+    getMyAchievements,
+    createAchievement,
+    updateAchievement,
+    deleteAchievement
+} = require('../controllers/achievementController');
 
-/**
- * Get authenticated student's achievements
- * GET /api/achievements/me
- */
-router.get('/me', achievementController.getMyAchievements);
+const {
+    validateAchievement,
+    handleValidationErrors
+} = require('../validators/achievementValidator');
 
-/**
- * Create achievement
- * POST /api/achievements
- */
-router.post('/', validateAchievement, handleValidationErrors, achievementController.createAchievement);
+const route = express.Router();
 
-/**
- * Update achievement
- * PUT /api/achievements/:id
- */
-router.put('/:id', validateAchievement, handleValidationErrors, achievementController.updateAchievement);
+route.get("/me", authMiddleware, getMyAchievements);
+route.post("/", authMiddleware, validateAchievement, handleValidationErrors, createAchievement);
+route.put("/:id", authMiddleware, validateAchievement, handleValidationErrors, updateAchievement);
+route.delete("/:id", authMiddleware, deleteAchievement);
 
-/**
- * Delete achievement
- * DELETE /api/achievements/:id
- */
-router.delete('/:id', achievementController.deleteAchievement);
-
-module.exports = router;
+module.exports = route;

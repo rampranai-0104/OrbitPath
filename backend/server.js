@@ -11,8 +11,8 @@ const startServer = async () => {
     try {
         await connectdb();
 
-        app.listen(PORT, () => {
-            console.log(`SERVER IS RUNNING SUCCESSFULLY ${PORT}`);
+        app.listen(PORT, '0.0.0.0', () => {
+            console.log(`SERVER IS RUNNING SUCCESSFULLY on port ${PORT} (Network: http://10.46.250.65:${PORT})`);
         });
     } catch (error) {
         console.error("Failed to start server:", error.message);

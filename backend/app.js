@@ -18,6 +18,12 @@ const performanceRoutes = require('./src/routes/performanceRoutes');
 const actionItemRoutes = require('./src/routes/actionItemRoutes');
 const opportunityRoutes = require('./src/routes/opportunityRoutes');
 const notificationRoutes = require('./src/routes/notificationRoutes');
+const studentRoutes = require('./src/routes/studentRoutes');
+const academicRoutes = require('./src/routes/academicRoutes');
+const achievementRoutes = require('./src/routes/achievementRoutes');
+const careerRoutes = require('./src/routes/careerRoutes');
+const skillRoutes = require('./src/routes/skillRoutes');
+const supportRequestRoutes = require('./src/routes/supportRequestRoutes');
 
 const errorHandler = require('./src/middleware/errorMiddleware');
 
@@ -35,9 +41,16 @@ app.use(cookieParser());
 // Static Uploads Folder
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+const { renderSetPasswordPage } = require('./src/views/setPasswordPage');
+app.get('/set-password', (req, res) => {
+    res.send(renderSetPasswordPage(req.query.token || ''));
+});
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/coordinator', coordinatorRoutes);
+app.use('/api/coordinators', importRoutes);
+app.use('/api/coordinators/import', importRoutes);
 app.use('/api/import', importRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/interactions', interactionRoutes);
@@ -48,6 +61,12 @@ app.use('/api/performance', performanceRoutes);
 app.use('/api/action-items', actionItemRoutes);
 app.use('/api/opportunities', opportunityRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/students', studentRoutes);
+app.use('/api/academics', academicRoutes);
+app.use('/api/achievements', achievementRoutes);
+app.use('/api/career-goals', careerRoutes);
+app.use('/api/skills', skillRoutes);
+app.use('/api/support-requests', supportRequestRoutes);
 
 // Health Check
 app.get('/api/health', (req, res) => {

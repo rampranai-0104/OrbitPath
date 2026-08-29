@@ -51,15 +51,8 @@ const createOpportunity = async (req, res) => {
 
 const getOpportunities = async (req, res) => {
     try {
-        const coordinator = await Coordinator.findOne({ user: req.user._id });
-        if (!coordinator) {
-            return res.status(404).json({
-                message: "Coordinator not found"
-            });
-        }
-
         const opportunities = await Opportunity
-            .find({ createdBy: coordinator._id })
+            .find()
             .populate("associatedStudents", "firstName lastName rollNo")
             .sort({ deadline: 1 });
 

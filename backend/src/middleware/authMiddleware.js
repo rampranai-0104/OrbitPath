@@ -13,33 +13,24 @@ const authMiddleware = async (req, res, next) => {
 
     if (!token) {
         return res.status(401).json({
-            success: false,
             message: 'Not authorized to access this route'
         });
     }
 
     try {
         const decoded = jwt.verify(token, config.JWT_SECRET);
+        req.userId = decoded.id;
         req.user = await User.findById(decoded.id).select('-password');
 
         if (!req.user || !req.user.isActive) {
             return res.status(401).json({
-                success: false,
                 message: 'User account is inactive or no longer exists'
-            });
-        }
-
-        if (req.user.role !== 'coordinator') {
-            return res.status(403).json({
-                success: false,
-                message: `User role '${req.user.role}' is not authorized to access coordinator routes`
             });
         }
 
         next();
     } catch (err) {
         return res.status(401).json({
-            success: false,
             message: 'Not authorized, token failed'
         });
     }

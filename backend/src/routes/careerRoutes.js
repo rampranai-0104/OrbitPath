@@ -1,36 +1,23 @@
 const express = require('express');
-const router = express.Router();
-const careerController = require('../controllers/careerController');
-const { validateCareerGoal, handleValidationErrors } = require('../validators/careerValidator');
+const authMiddleware = require('../middleware/authMiddleware');
 
-/**
- * NOTE: These routes require authentication and STUDENT role.
- * TODO: Apply authMiddleware and roleMiddleware once implemented by team
- * Pattern: router.get('/route', authMiddleware, roleMiddleware(['STUDENT']), controller)
- */
+const {
+    getMyCareerGoals,
+    createCareerGoal,
+    updateCareerGoal,
+    deleteCareerGoal
+} = require('../controllers/careerController');
 
-/**
- * Get authenticated student's career goals
- * GET /api/career-goals/me
- */
-router.get('/me', careerController.getMyCareerGoals);
+const {
+    validateCareerGoal,
+    handleValidationErrors
+} = require('../validators/careerValidator');
 
-/**
- * Create career goal
- * POST /api/career-goals
- */
-router.post('/', validateCareerGoal, handleValidationErrors, careerController.createCareerGoal);
+const route = express.Router();
 
-/**
- * Update career goal
- * PUT /api/career-goals/:id
- */
-router.put('/:id', validateCareerGoal, handleValidationErrors, careerController.updateCareerGoal);
+route.get("/me", authMiddleware, getMyCareerGoals);
+route.post("/", authMiddleware, validateCareerGoal, handleValidationErrors, createCareerGoal);
+route.put("/:id", authMiddleware, validateCareerGoal, handleValidationErrors, updateCareerGoal);
+route.delete("/:id", authMiddleware, deleteCareerGoal);
 
-/**
- * Delete career goal
- * DELETE /api/career-goals/:id
- */
-router.delete('/:id', careerController.deleteCareerGoal);
-
-module.exports = router;
+module.exports = route;

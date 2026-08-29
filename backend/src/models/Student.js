@@ -1,175 +1,94 @@
 const mongoose = require('mongoose');
 
-const studentSchema = new mongoose.Schema(
-  {
-    // User reference and authentication
+const StudentSchema = new mongoose.Schema({
     user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
     },
     userId: {
-      type: mongoose.Schema.Types.ObjectId,
-      // Will reference User model once shared authentication is implemented
-      unique: true,
-      index: true,
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
     },
-
-    // Student identification
     rollNo: {
-      type: String,
-      required: [true, 'Roll number is required'],
-      unique: true,
+        type: String,
+        required: [true, "Roll number is required"],
+        unique: true
     },
-    studentId: {
-      type: String,
-      unique: true,
-      index: true,
-    },
-
-    // Personal information
     firstName: {
-      type: String,
-      required: [true, 'First name is required'],
+        type: String,
+        required: [true, "First name is required"]
     },
     lastName: {
-      type: String,
-      required: [true, 'Last name is required'],
+        type: String,
+        required: [true, "Last name is required"]
     },
     email: {
-      type: String,
-      required: true,
-      lowercase: true,
+        type: String,
+        required: [true, "Email is required"],
+        lowercase: true,
+        match: [/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, "Invalid email"]
     },
     phone: {
-      type: String,
-      validate: {
-        validator: function (v) {
-          return !v || /^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/.test(v);
-        },
-        message: 'Invalid phone number format',
-      },
+        type: String
     },
     dateOfBirth: {
-      type: Date,
-      required: false,
+        type: Date
     },
     gender: {
-      type: String,
-      enum: ['MALE', 'FEMALE', 'OTHER', 'PREFER_NOT_TO_SAY'],
-      required: false,
+        type: String,
+        enum: ["MALE", "FEMALE", "OTHER", "PREFER_NOT_TO_SAY"]
     },
-    address: {
-      type: String,
-      required: false,
+    grade: {
+        type: String,
+        required: [true, "Grade is required"]
     },
-    state: {
-      type: String,
-      required: false,
+    section: {
+        type: String,
+        default: "A"
     },
-
-    // Academic information
-    grade: String,
-    section: String,
-    currentClass: {
-      type: String,
-      required: false,
-    },
-    institution: {
-      type: String,
-      required: false,
-    },
-    programme: {
-      type: String,
-      enum: ['SETHU', 'STAMBHA'],
-      required: false,
-    },
-    educationLevel: {
-      type: String,
-      enum: [
-        'MIDDLE_SCHOOL',
-        'HIGH_SCHOOL',
-        'INTERMEDIATE',
-        'DIPLOMA',
-        'BACHELORS',
-        'MASTERS',
-        'OTHER',
-      ],
-      required: false,
-    },
-
-    // Learning center
     learningCenter: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'LearningCenter',
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'LearningCenter',
+        required: [true, "Learning center is required"]
     },
-
-    // Coordinator assignment
     assignedCoordinator: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Coordinator',
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Coordinator'
     },
-
-    // Student profile fields
-    interests: {
-      type: [String],
-      default: [],
-    },
-    strengths: {
-      type: [String],
-      default: [],
-    },
-    challenges: {
-      type: [String],
-      default: [],
-    },
-    aspirations: {
-      type: String,
-      required: false,
-    },
-    profileCompletion: {
-      type: Number,
-      min: 0,
-      max: 100,
-      default: 0,
-    },
-
-    // Performance tracking (Coordinator perspective)
     attendancePercentage: {
-      type: Number,
-      default: 100,
+        type: Number,
+        default: 100
     },
     performanceScore: {
-      type: Number,
-      default: 75,
+        type: Number,
+        default: 75
     },
     riskScore: {
-      type: Number,
-      default: 0,
+        type: Number,
+        default: 0
     },
     riskLevel: {
-      type: String,
-      enum: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'],
-      default: 'LOW',
+        type: String,
+        enum: ["LOW", "MEDIUM", "HIGH", "CRITICAL"],
+        default: "LOW"
     },
-
-    // Status
     status: {
-      type: String,
-      enum: ['ACTIVE', 'INACTIVE', 'GRADUATED', 'DROPPED'],
-      default: 'ACTIVE',
+        type: String,
+        enum: ["ACTIVE", "INACTIVE", "GRADUATED", "DROPPED"],
+        default: "ACTIVE"
     },
     isActive: {
-      type: Boolean,
-      default: true,
-      index: true,
+        type: Boolean,
+        default: true
     },
-  },
-  { timestamps: true }
-);
+    createdAt: {
+        type: Date,
+        default: Date.now
+    },
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    }
+}, { timestamps: true });
 
-// Indexes for common queries
-studentSchema.index({ userId: 1, isActive: 1 });
-studentSchema.index({ user: 1, isActive: 1 });
-studentSchema.index({ rollNo: 1 });
-
-module.exports = mongoose.model('Student', studentSchema);
+module.exports = mongoose.model("Student", StudentSchema);
