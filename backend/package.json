@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "OrbitPath Coordinator Backend API",
+  "description": "OrbitPath - Unified Student Lifecycle & Career Readiness Platform with Coordinator Management",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -27,5 +27,6 @@
     "multer": "^2.3.0",
     "nodemon": "^3.1.14",
     "xlsx": "^0.18.5"
-  }
+  },
+  "devDependencies": {}
 }
