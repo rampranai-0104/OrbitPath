@@ -68,7 +68,8 @@ def get_chat_response(
     message: str,
     user_id: str,
     role: str,
-    context: Optional[Dict[str, Any]] = None
+    context: Optional[Dict[str, Any]] = None,
+    access_token: Optional[str] = None
 ) -> str:
     """
     Process incoming chat messages with strict anti-hallucination rules, optional trusted context,
@@ -102,7 +103,7 @@ def get_chat_response(
         from app.agents.coordinator_agent import get_coordinator_platform_data
 
         # 1. Build AuthContext
-        auth_context = get_auth_context(user_id=user_id, role=role)
+        auth_context = get_auth_context(user_id=user_id, role=role, access_token=access_token)
 
         # 2. Retrieve prior conversation history
         history = get_conversation_history(user_id=auth_context.user_id)
@@ -181,9 +182,10 @@ class ChatService:
         message: str,
         user_id: str,
         role: str,
-        context: Optional[Dict[str, Any]] = None
+        context: Optional[Dict[str, Any]] = None,
+        access_token: Optional[str] = None
     ) -> str:
         """
         Process incoming chat message with context and memory.
         """
-        return get_chat_response(message, user_id, role, context)
+        return get_chat_response(message, user_id, role, context, access_token)

@@ -72,7 +72,7 @@ class BackendClient:
             if not data:
                 raise NotFoundError("Profile not found.")
             return data
-        return await self._make_request("GET", "/api/users/me", auth)
+        return await self._make_request("GET", "/api/students/me", auth)
 
     async def get_my_marks(self, auth: AuthContext) -> List[Dict[str, Any]]:
         if auth.role not in ["student", "coordinator"]:
@@ -82,7 +82,7 @@ class BackendClient:
             if data is None:
                 raise NotFoundError("Marks not found.")
             return data
-        return await self._make_request("GET", "/api/marks/me", auth)
+        return await self._make_request("GET", "/api/academics/me", auth)
 
     async def get_my_skills(self, auth: AuthContext) -> Dict[str, Any]:
         if auth.role not in ["student", "coordinator"]:
@@ -92,7 +92,11 @@ class BackendClient:
             if data is None:
                 raise NotFoundError("Skills not found.")
             return data
-        return await self._make_request("GET", "/api/skills/me", auth)
+        return {
+            "success": False,
+            "error": "NOT_IMPLEMENTED",
+            "message": "This data is not currently available from the backend."
+        }
 
     async def get_my_progress(self, auth: AuthContext) -> Dict[str, Any]:
         if auth.role not in ["student", "coordinator"]:
@@ -102,7 +106,7 @@ class BackendClient:
             if data is None:
                 raise NotFoundError("Progress not found.")
             return data
-        return await self._make_request("GET", "/api/enrollments/progress/me", auth)
+        return await self._make_request("GET", "/api/students/me/data", auth)
 
     async def get_my_courses(self, auth: AuthContext) -> List[str]:
         if auth.role not in ["student", "coordinator"]:
@@ -112,7 +116,11 @@ class BackendClient:
             if data is None:
                 raise NotFoundError("Courses not found.")
             return data.get("active_courses", []) + data.get("completed_courses", [])
-        return await self._make_request("GET", "/api/courses/me", auth)
+        return {
+            "success": False,
+            "error": "NOT_IMPLEMENTED",
+            "message": "This data is not currently available from the backend."
+        }
 
     async def get_my_learning_plan(self, auth: AuthContext) -> Dict[str, Any]:
         if auth.role not in ["student", "coordinator"]:
@@ -122,7 +130,11 @@ class BackendClient:
             if not data or "learning_plan" not in data:
                 raise NotFoundError("Learning plan not found.")
             return data["learning_plan"]
-        return await self._make_request("GET", "/api/learning-plans/me", auth)
+        return {
+            "success": False,
+            "error": "NOT_IMPLEMENTED",
+            "message": "This data is not currently available from the backend."
+        }
 
     # =========================================================================
     # COORDINATOR METHODS (Strictly require coordinator role)
@@ -136,7 +148,7 @@ class BackendClient:
         self._verify_coordinator_role(auth)
         if self.use_mock:
             return list(MOCK_STUDENTS.values())
-        return await self._make_request("GET", "/api/users/students", auth)
+        return await self._make_request("GET", "/api/coordinator/students", auth)
 
     async def get_student_details(self, auth: AuthContext, student_id: str) -> Dict[str, Any]:
         self._verify_coordinator_role(auth)
@@ -145,7 +157,7 @@ class BackendClient:
             if not data:
                 raise NotFoundError("Student not found.")
             return data
-        return await self._make_request("GET", f"/api/users/students/{student_id}", auth)
+        return await self._make_request("GET", f"/api/coordinator/students/{student_id}", auth)
 
     async def get_student_marks(self, auth: AuthContext, student_id: str) -> List[Dict[str, Any]]:
         self._verify_coordinator_role(auth)
@@ -154,7 +166,7 @@ class BackendClient:
             if data is None:
                 raise NotFoundError("Marks not found.")
             return data
-        return await self._make_request("GET", f"/api/marks/{student_id}", auth)
+        return await self._make_request("GET", f"/api/performance/student/{student_id}", auth)
 
     async def get_student_progress(self, auth: AuthContext, student_id: str) -> Dict[str, Any]:
         self._verify_coordinator_role(auth)
@@ -163,13 +175,13 @@ class BackendClient:
             if data is None:
                 raise NotFoundError("Progress not found.")
             return data
-        return await self._make_request("GET", f"/api/enrollments/progress/{student_id}", auth)
+        return await self._make_request("GET", f"/api/performance/student/{student_id}", auth)
 
     async def get_at_risk_students(self, auth: AuthContext) -> List[Dict[str, Any]]:
         self._verify_coordinator_role(auth)
         if self.use_mock:
             return MOCK_AT_RISK_STUDENTS
-        return await self._make_request("GET", "/api/students/at-risk", auth)
+        return await self._make_request("GET", "/api/coordinator/students?riskLevel=HIGH", auth)
 
     async def get_support_requests(self, auth: AuthContext) -> List[Dict[str, Any]]:
         self._verify_coordinator_role(auth)

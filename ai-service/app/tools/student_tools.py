@@ -22,7 +22,7 @@ def get_student_tools(auth_context: AuthContext):
     """
     
     @tool("get_my_profile")
-    def get_my_profile() -> str:
+    def get_my_profile(dummy: str = "") -> str:
         """Fetch the authenticated student's profile information."""
         try:
             data = _run_async(backend_client.get_my_profile(auth_context))
@@ -39,7 +39,7 @@ def get_student_tools(auth_context: AuthContext):
             return "Backend service error: Unable to retrieve profile data at this time."
 
     @tool("get_my_marks")
-    def get_my_marks() -> str:
+    def get_my_marks(dummy: str = "") -> str:
         """Fetch the authenticated student's academic marks and grades."""
         try:
             data = _run_async(backend_client.get_my_marks(auth_context))
@@ -56,7 +56,7 @@ def get_student_tools(auth_context: AuthContext):
             return "Backend service error: Unable to retrieve academic marks at this time."
 
     @tool("get_my_skills")
-    def get_my_skills() -> str:
+    def get_my_skills(dummy: str = "") -> str:
         """Fetch the authenticated student's verified skill levels."""
         try:
             data = _run_async(backend_client.get_my_skills(auth_context))
@@ -71,7 +71,7 @@ def get_student_tools(auth_context: AuthContext):
             return "Backend service error: Unable to retrieve skills data at this time."
 
     @tool("get_my_progress")
-    def get_my_progress() -> str:
+    def get_my_progress(dummy: str = "") -> str:
         """Fetch the authenticated student's overall course progress and completion status."""
         try:
             data = _run_async(backend_client.get_my_progress(auth_context))
@@ -86,7 +86,7 @@ def get_student_tools(auth_context: AuthContext):
             return "Backend service error: Unable to retrieve course progress at this time."
 
     @tool("get_my_courses")
-    def get_my_courses() -> str:
+    def get_my_courses(dummy: str = "") -> str:
         """Fetch the authenticated student's active and completed courses."""
         try:
             data = _run_async(backend_client.get_my_courses(auth_context))
@@ -101,7 +101,7 @@ def get_student_tools(auth_context: AuthContext):
             return "Backend service error: Unable to retrieve enrolled courses at this time."
 
     @tool("get_my_learning_plan")
-    def get_my_learning_plan() -> str:
+    def get_my_learning_plan(dummy: str = "") -> str:
         """Fetch the authenticated student's assigned learning plan and current focus."""
         try:
             data = _run_async(backend_client.get_my_learning_plan(auth_context))
