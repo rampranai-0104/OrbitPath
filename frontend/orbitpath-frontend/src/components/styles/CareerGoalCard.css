@@ -1,0 +1,109 @@
+.career-goal-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-left: 4px solid #f39c12;
+}
+
+.career-goal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.goal-header h3 {
+  margin: 0;
+  color: #333;
+  flex-grow: 1;
+}
+
+.status-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.goal-description {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0.75rem 0;
+  line-height: 1.4;
+}
+
+.goal-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .goal-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail .label {
+  font-weight: 600;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.detail .value {
+  color: #333;
+  margin-top: 0.25rem;
+}
+
+.goal-steps {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.goal-steps h4 {
+  margin: 0 0 0.75rem 0;
+  color: #333;
+}
+
+.goal-steps ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #666;
+}
+
+.goal-steps li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  justify-content: flex-end;
+}
+
+.goal-actions button {
+  font-size: 0.85rem;
+}
