@@ -1,8 +1,9 @@
-// Token and Auth state storage utilities for OrbitPath Coordinator
+// Token and Auth state storage utilities for OrbitPath (Coordinator & Student)
 
 const TOKEN_KEY = 'orbitpath_token';
 const USER_KEY = 'orbitpath_user';
 const COORDINATOR_KEY = 'orbitpath_coordinator';
+const STUDENT_KEY = 'orbitpath_student';
 
 export const tokenStorage = {
   getToken: () => {
@@ -30,6 +31,7 @@ export const tokenStorage = {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
       localStorage.removeItem(COORDINATOR_KEY);
+      localStorage.removeItem(STUDENT_KEY);
     } catch (e) {
       console.error('Failed to remove auth token:', e);
     }
@@ -77,11 +79,33 @@ export const tokenStorage = {
     }
   },
 
+  getStudent: () => {
+    try {
+      const data = localStorage.getItem(STUDENT_KEY);
+      return data ? JSON.parse(data) : null;
+    } catch {
+      return null;
+    }
+  },
+
+  setStudent: (student) => {
+    try {
+      if (student) {
+        localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
+      } else {
+        localStorage.removeItem(STUDENT_KEY);
+      }
+    } catch (e) {
+      console.error('Failed to set student in storage:', e);
+    }
+  },
+
   clearAll: () => {
     try {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
       localStorage.removeItem(COORDINATOR_KEY);
+      localStorage.removeItem(STUDENT_KEY);
     } catch (e) {
       console.error('Failed to clear storage:', e);
     }

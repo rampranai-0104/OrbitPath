@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import StudentImportComponent from '../../components/coordinator/StudentImport';
-import { FileSpreadsheet, ArrowLeft, Users, ShieldCheck, Mail } from 'lucide-react';
+import { ArrowLeft, Users } from 'lucide-react';
 
 export const StudentImport = () => {
   return (
@@ -35,7 +35,7 @@ export const StudentImport = () => {
             Bulk Student Onboarding & Import
           </h1>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-            Upload student cohorts via CSV or Excel spreadsheet. Accounts will be automatically created with activation invitations.
+            Upload student cohorts via CSV or Excel spreadsheet to automatically create accounts and sync center rosters.
           </p>
         </div>
 
@@ -45,49 +45,7 @@ export const StudentImport = () => {
         </Link>
       </div>
 
-      {/* Info Callout Cards */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-        gap: '16px',
-        marginBottom: '24px'
-      }}>
-        <div style={{
-          padding: '16px 20px',
-          backgroundColor: '#ffffff',
-          borderRadius: 'var(--radius-md)',
-          border: '1px solid var(--border-light)',
-          display: 'flex',
-          gap: '12px'
-        }}>
-          <ShieldCheck size={20} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
-          <div>
-            <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>Automatic Account Security</div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-              Pending student user accounts are generated with secure SHA-256 activation tokens.
-            </div>
-          </div>
-        </div>
-
-        <div style={{
-          padding: '16px 20px',
-          backgroundColor: '#ffffff',
-          borderRadius: 'var(--radius-md)',
-          border: '1px solid var(--border-light)',
-          display: 'flex',
-          gap: '12px'
-        }}>
-          <Mail size={20} style={{ color: 'var(--success)', flexShrink: 0, marginTop: '2px' }} />
-          <div>
-            <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>Automated Password Setup Email</div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-              Each newly added student automatically receives their password activation link.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Import Drag and Drop Component */}
+      {/* Clean Drag and Drop Import Component */}
       <StudentImportComponent />
     </div>
   );

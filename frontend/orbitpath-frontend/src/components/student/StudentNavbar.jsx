@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import SyncStatus from '../common/SyncStatus';
 import '../styles/StudentNavbar.css';
 
 const StudentNavbar = ({ onSidebarToggle }) => {
@@ -37,6 +38,8 @@ const StudentNavbar = ({ onSidebarToggle }) => {
           <span className="student-name">{studentName}</span>
           {student?.rollNo && <span className="student-roll">({student.rollNo})</span>}
         </div>
+
+        <SyncStatus />
 
         <div className="navbar-actions">
           <button 

@@ -22,6 +22,8 @@ import {
   GraduationCap
 } from 'lucide-react';
 import { getInitials } from '../utils/formatters';
+import OfflineBanner from '../components/common/OfflineBanner';
+import SyncStatus from '../components/common/SyncStatus';
 
 export const CoordinatorLayout = () => {
   const { coordinator, logout } = useAuth();
@@ -120,7 +122,7 @@ export const CoordinatorLayout = () => {
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+                className={({ isActive }) => `nav-item coord-nav-item ${isActive ? 'active' : ''}`}
               >
                 <Icon size={18} />
                 <span>{item.label}</span>
@@ -160,6 +162,7 @@ export const CoordinatorLayout = () => {
 
       {/* Main Content Area */}
       <div className="coordinator-main">
+        <OfflineBanner />
         {/* Top Header */}
         <header className="coordinator-header">
           <div className="header-left">
@@ -179,6 +182,7 @@ export const CoordinatorLayout = () => {
           </div>
 
           <div className="header-right">
+            <SyncStatus />
             <div className="header-date">
               <Calendar size={15} style={{ color: 'var(--text-muted)' }} />
               <span>{todayFormatted}</span>
@@ -192,15 +196,6 @@ export const CoordinatorLayout = () => {
             >
               <Bell size={18} />
               {unreadAlerts > 0 && <span className="badge-dot" />}
-            </NavLink>
-
-            <NavLink
-              to="/coordinator/import"
-              className="btn btn-sm btn-primary"
-              style={{ display: 'inline-flex', gap: '6px' }}
-            >
-              <FileSpreadsheet size={15} />
-              <span>Import Students</span>
             </NavLink>
           </div>
         </header>

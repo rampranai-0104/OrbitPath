@@ -207,32 +207,37 @@ button, input, select, textarea {
   padding: 12px 10px 4px;
 }
 
-.nav-item {
+.coordinator-sidebar .nav-item,
+.coord-nav-item {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
   border-radius: var(--radius-md);
-  color: var(--text-secondary);
+  color: var(--text-secondary) !important;
   font-size: 0.9rem;
   font-weight: 500;
   transition: var(--transition);
   position: relative;
+  text-decoration: none;
 }
 
-.nav-item:hover {
-  background-color: var(--bg-subtle);
-  color: var(--text-main);
+.coordinator-sidebar .nav-item:hover,
+.coord-nav-item:hover {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-main) !important;
 }
 
-.nav-item.active {
-  background-color: var(--primary-light);
-  color: var(--primary-hover);
+.coordinator-sidebar .nav-item.active,
+.coord-nav-item.active {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-hover) !important;
   font-weight: 600;
 }
 
-.nav-item.active svg {
-  color: var(--primary);
+.coordinator-sidebar .nav-item.active svg,
+.coord-nav-item.active svg {
+  color: var(--primary) !important;
 }
 
 .nav-badge {

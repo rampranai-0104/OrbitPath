@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import importService from '../../services/importService';
+import useOnlineStatus from '../../hooks/useOnlineStatus';
 import {
   UploadCloud,
   FileSpreadsheet,
@@ -69,8 +70,15 @@ export const StudentImport = ({ onImportSuccess }) => {
     }
   };
 
+  const { isOnline } = useOnlineStatus();
+
   const handleUpload = async () => {
     if (!selectedFile) return;
+
+    if (!isOnline) {
+      setErrorMsg('This action requires an internet connection.');
+      return;
+    }
 
     setIsUploading(true);
     setErrorMsg('');
@@ -122,37 +130,6 @@ export const StudentImport = ({ onImportSuccess }) => {
 
   return (
     <div>
-      {/* Sample Download Prompt */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '14px 20px',
-        backgroundColor: '#ffffff',
-        border: '1px solid var(--border-light)',
-        borderRadius: 'var(--radius-lg)',
-        marginBottom: '20px'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <FileText size={20} style={{ color: 'var(--primary)' }} />
-          <div>
-            <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>Need the spreadsheet format?</div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              Download our sample template containing the exact required headers and format.
-            </div>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={handleDownloadSample}
-          className="btn btn-sm btn-outline-primary"
-          style={{ gap: '6px' }}
-        >
-          <Download size={14} />
-          Download Sample CSV
-        </button>
-      </div>
-
       {errorMsg && (
         <div className="error-banner" style={{ marginBottom: '20px' }}>
           <span>{errorMsg}</span>
@@ -216,6 +193,26 @@ export const StudentImport = ({ onImportSuccess }) => {
               >
                 Browse File from Computer
               </button>
+
+              <div style={{ marginTop: '14px' }}>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDownloadSample();
+                  }}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--primary)',
+                    cursor: 'pointer',
+                    fontSize: '0.8rem',
+                    textDecoration: 'underline'
+                  }}
+                >
+                  Download sample CSV template
+                </button>
+              </div>
             </div>
 
             {/* Selected File Card */}

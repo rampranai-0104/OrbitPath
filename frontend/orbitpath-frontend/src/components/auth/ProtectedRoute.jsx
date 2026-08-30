@@ -3,8 +3,8 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import Loader from '../common/Loader';
 
-export const ProtectedRoute = ({ children }) => {
-  const { isAuthenticated, isCoordinator, loading } = useAuth();
+export const ProtectedRoute = ({ children, allowedRole = 'coordinator' }) => {
+  const { isAuthenticated, user, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -15,7 +15,17 @@ export const ProtectedRoute = ({ children }) => {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (!isCoordinator) {
+  // Role verification
+  if (allowedRole && user?.role !== allowedRole) {
+    // If student tries to visit coordinator area -> redirect to student dashboard
+    if (user?.role === 'student') {
+      return <Navigate to="/student/dashboard" replace />;
+    }
+    // If coordinator tries to visit student area -> redirect to coordinator dashboard
+    if (user?.role === 'coordinator') {
+      return <Navigate to="/coordinator/dashboard" replace />;
+    }
+
     return (
       <div style={{
         padding: '60px 20px',
@@ -23,9 +33,9 @@ export const ProtectedRoute = ({ children }) => {
         maxWidth: '500px',
         margin: '0 auto'
       }}>
-        <h2 style={{ color: 'var(--danger)', marginBottom: '12px' }}>Unauthorized Access</h2>
+        <h2 style={{ color: 'var(--danger)', marginBottom: '12px' }}>Access Denied</h2>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>
-          This portal is restricted strictly to assigned Educational Coordinators.
+          Your account role does not have permission to view this section.
         </p>
         <a href="/login" className="btn btn-secondary">
           Return to Login

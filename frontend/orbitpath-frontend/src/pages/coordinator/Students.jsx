@@ -55,7 +55,7 @@ export const Students = () => {
         <div style={{ display: 'flex', gap: '10px' }}>
           <Link to="/coordinator/import" className="btn btn-primary" style={{ gap: '6px' }}>
             <FileSpreadsheet size={16} />
-            Bulk Import
+            Import Students
           </Link>
         </div>
       </div>

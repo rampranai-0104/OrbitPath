@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
-import { GraduationCap, Lock, Mail, ArrowRight, ShieldCheck } from 'lucide-react';
+import { GraduationCap, Lock, Mail, ArrowRight, ShieldCheck, User } from 'lucide-react';
 
 export const CoordinatorLogin = () => {
   const [email, setEmail] = useState('');
@@ -13,12 +13,10 @@ export const CoordinatorLogin = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = location.state?.from?.pathname || '/coordinator/dashboard';
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email || !password) {
-      setErrorMsg('Please enter both your work email and password.');
+      setErrorMsg('Please enter both your email and password.');
       return;
     }
 
@@ -26,8 +24,17 @@ export const CoordinatorLogin = () => {
     setErrorMsg('');
 
     try {
-      await login(email, password);
-      navigate(from, { replace: true });
+      const result = await login(email, password);
+
+      // Smart redirection based on user role
+      if (result?.role === 'coordinator') {
+        const from = location.state?.from?.pathname || '/coordinator/dashboard';
+        navigate(from, { replace: true });
+      } else if (result?.role === 'student') {
+        navigate('/student/dashboard', { replace: true });
+      } else {
+        navigate('/coordinator/dashboard', { replace: true });
+      }
     } catch (err) {
       setErrorMsg(err.message || 'Login failed. Please check your credentials.');
     } finally {
@@ -35,7 +42,7 @@ export const CoordinatorLogin = () => {
     }
   };
 
-  const handleDemoFill = () => {
+  const handleCoordinatorDemoFill = () => {
     setEmail('kdhanu0607@gmail.com');
     setPassword('Password123!');
     setErrorMsg('');
@@ -79,7 +86,7 @@ export const CoordinatorLogin = () => {
             OrbitPath
           </h1>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-            Educational Coordinator Command Portal
+            Unified Education & Career Portal
           </p>
         </div>
 
@@ -91,14 +98,14 @@ export const CoordinatorLogin = () => {
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label className="form-label" htmlFor="email">Coordinator Email</label>
+            <label className="form-label" htmlFor="email">Email Address</label>
             <div className="search-input-wrapper">
               <Mail size={16} />
               <input
                 id="email"
                 type="email"
                 className="form-input"
-                placeholder="coordinator@orbitpath.org"
+                placeholder="your.email@orbitpath.org"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
@@ -136,14 +143,14 @@ export const CoordinatorLogin = () => {
               'Signing in...'
             ) : (
               <>
-                Sign In to Dashboard
+                Sign In to OrbitPath
                 <ArrowRight size={16} />
               </>
             )}
           </button>
         </form>
 
-        {/* Demo fill helper for testing / presentation */}
+        {/* Quick Demo Helper */}
         <div style={{
           marginTop: '24px',
           paddingTop: '20px',
@@ -152,16 +159,23 @@ export const CoordinatorLogin = () => {
         }}>
           <button
             type="button"
-            onClick={handleDemoFill}
+            onClick={handleCoordinatorDemoFill}
             className="btn btn-sm btn-outline-primary"
             style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
           >
             <ShieldCheck size={15} />
             Auto-fill Coordinator Demo Credentials
           </button>
-          <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)', display: 'block', marginTop: '8px' }}>
+          <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)', display: 'block', marginTop: '6px' }}>
             kdhanu0607@gmail.com &bull; Password123!
           </span>
+        </div>
+
+        {/* Student activation prompt */}
+        <div style={{ textAlign: 'center', marginTop: '16px' }}>
+          <Link to="/set-password" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+            Received an onboarding invite? <span style={{ color: 'var(--primary)', fontWeight: 600 }}>Set your password</span>
+          </Link>
         </div>
       </div>
     </div>

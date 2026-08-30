@@ -66,11 +66,11 @@
   }
 }
 
-.sidebar-nav {
+.student-sidebar .sidebar-nav {
   padding: 1rem 0;
 }
 
-.nav-item {
+.student-sidebar .nav-item {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -81,29 +81,29 @@
   border-left: 3px solid transparent;
 }
 
-.nav-item:hover {
+.student-sidebar .nav-item:hover {
   background-color: rgba(255, 255, 255, 0.1);
   color: white;
   border-left-color: #3498db;
 }
 
-.nav-item.active {
+.student-sidebar .nav-item.active {
   background-color: rgba(52, 152, 219, 0.2);
   color: white;
   border-left-color: #3498db;
 }
 
-.nav-icon {
+.student-sidebar .nav-icon {
   font-size: 1.2rem;
   width: 1.5rem;
   text-align: center;
 }
 
-.nav-label {
+.student-sidebar .nav-label {
   flex-grow: 1;
 }
 
-.sidebar-footer {
+.student-sidebar .sidebar-footer {
   position: absolute;
   bottom: 1rem;
   left: 0;
@@ -113,7 +113,7 @@
   padding-top: 1rem;
 }
 
-.logout-btn {
+.student-sidebar .logout-btn {
   width: 100%;
   display: flex;
   align-items: center;
@@ -127,7 +127,8 @@
   transition: all 0.3s ease;
 }
 
-.logout-btn:hover {
+.student-sidebar .logout-btn:hover {
   background-color: #e74c3c;
   color: white;
 }
+
