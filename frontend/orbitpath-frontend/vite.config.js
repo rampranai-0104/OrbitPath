@@ -34,7 +34,6 @@ export default defineConfig({
       workbox: {
         // Cache application shell and static bundles for offline bootstrap
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        globStrict: false,
         // Explicitly NEVER cache API responses in CacheStorage (API data belongs strictly in IndexedDB)
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//]

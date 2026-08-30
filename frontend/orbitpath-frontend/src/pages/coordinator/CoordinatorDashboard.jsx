@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Chatbot from '../../components/shared/Chatbot';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import dashboardService from '../../services/dashboardService';
@@ -484,6 +485,8 @@ export const CoordinatorDashboard = () => {
           </div>
         </div>
       </div>
+
+      <Chatbot />
     </div>
   );
 };

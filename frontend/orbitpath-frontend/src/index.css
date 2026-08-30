@@ -96,13 +96,15 @@ button, input, select, textarea {
    LAYOUT STRUCTURE
    ========================================================================== */
 
-.coordinator-app {
+.coordinator-app,
+.student-app {
   display: flex;
   min-height: 100vh;
   background-color: var(--bg-page);
 }
 
-.coordinator-sidebar {
+.coordinator-sidebar,
+.student-sidebar {
   width: var(--sidebar-width);
   background: #ffffff;
   border-right: 1px solid var(--border-light);
@@ -116,7 +118,8 @@ button, input, select, textarea {
   transition: var(--transition);
 }
 
-.coordinator-main {
+.coordinator-main,
+.student-main {
   margin-left: var(--sidebar-width);
   flex: 1;
   display: flex;
@@ -124,7 +127,8 @@ button, input, select, textarea {
   min-width: 0;
 }
 
-.coordinator-header {
+.coordinator-header,
+.student-header {
   height: var(--header-height);
   background: #ffffff;
   border-bottom: 1px solid var(--border-light);
@@ -208,6 +212,7 @@ button, input, select, textarea {
 }
 
 .coordinator-sidebar .nav-item,
+.student-sidebar .nav-item,
 .coord-nav-item {
   display: flex;
   align-items: center;
@@ -223,12 +228,14 @@ button, input, select, textarea {
 }
 
 .coordinator-sidebar .nav-item:hover,
+.student-sidebar .nav-item:hover,
 .coord-nav-item:hover {
   background-color: var(--bg-subtle) !important;
   color: var(--text-main) !important;
 }
 
 .coordinator-sidebar .nav-item.active,
+.student-sidebar .nav-item.active,
 .coord-nav-item.active {
   background-color: var(--primary-light) !important;
   color: var(--primary-hover) !important;
@@ -236,6 +243,7 @@ button, input, select, textarea {
 }
 
 .coordinator-sidebar .nav-item.active svg,
+.student-sidebar .nav-item.active svg,
 .coord-nav-item.active svg {
   color: var(--primary) !important;
 }
@@ -1038,7 +1046,8 @@ button, input, select, textarea {
     transform: translateX(-100%);
   }
 
-  .coordinator-sidebar.open {
+  .coordinator-sidebar.open,
+  .student-sidebar.open {
     transform: translateX(0);
     box-shadow: var(--shadow-modal);
   }

@@ -255,21 +255,11 @@ export const createSupportRequest = async (data) => {
 // Notifications
 export const getNotifications = async () => {
   const userId = getUserId();
-  if (!networkStatus.isOnline()) {
-    return await studentStore.getNotifications(userId);
-  }
-
-  try {
-    const response = await api.get('/notifications');
-    const data = Array.isArray(response.data) ? response.data : [];
-    await studentStore.saveNotifications(data, userId);
-    return data;
-  } catch (error) {
-    if (error.response && (error.response.status === 404 || error.response.status === 400)) {
-      return [];
-    }
-    return await studentStore.getNotifications(userId);
-  }
+  
+  // TODO: A dedicated student notifications backend endpoint is required.
+  // The current /api/notifications endpoint is for coordinators only.
+  // Returning an empty array temporarily to avoid 404 errors.
+  return [];
 };
 
 export const getNotificationById = async (id) => {

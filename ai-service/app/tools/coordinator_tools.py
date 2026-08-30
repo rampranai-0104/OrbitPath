@@ -22,7 +22,7 @@ def get_coordinator_tools(auth_context: AuthContext):
     """
     
     @tool("get_students")
-    def get_students() -> str:
+    def get_students(dummy: str = "") -> str:
         """Fetch a list of all students assigned to the cohort."""
         try:
             data = _run_async(backend_client.get_students(auth_context))
@@ -84,7 +84,7 @@ def get_coordinator_tools(auth_context: AuthContext):
             return f"Backend service error: Unable to retrieve progress for student {student_id}."
 
     @tool("get_at_risk_students")
-    def get_at_risk_students() -> str:
+    def get_at_risk_students(dummy: str = "") -> str:
         """Fetch a list of students currently marked as at-risk."""
         try:
             data = _run_async(backend_client.get_at_risk_students(auth_context))
@@ -99,7 +99,7 @@ def get_coordinator_tools(auth_context: AuthContext):
             return "Backend service error: Unable to retrieve at-risk students list at this time."
 
     @tool("get_support_requests")
-    def get_support_requests() -> str:
+    def get_support_requests(dummy: str = "") -> str:
         """Fetch a list of pending student support requests."""
         try:
             data = _run_async(backend_client.get_support_requests(auth_context))
@@ -114,7 +114,7 @@ def get_coordinator_tools(auth_context: AuthContext):
             return "Backend service error: Unable to retrieve support requests at this time."
 
     @tool("get_cohort_summary")
-    def get_cohort_summary() -> str:
+    def get_cohort_summary(dummy: str = "") -> str:
         """Fetch analytics and aggregated summary for the coordinator's cohort."""
         try:
             data = _run_async(backend_client.get_cohort_summary(auth_context))

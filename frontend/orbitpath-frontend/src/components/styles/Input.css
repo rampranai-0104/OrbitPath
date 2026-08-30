@@ -16,13 +16,38 @@
   margin-left: 0.2rem;
 }
 
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
 .input {
+  width: 100%;
   padding: 0.7rem;
   border: 1px solid #ddd;
   border-radius: 4px;
   font-size: 1rem;
   font-family: inherit;
   transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-with-icon {
+  padding-left: 44px;
 }
 
 .input:focus {

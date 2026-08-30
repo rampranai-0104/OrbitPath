@@ -17,9 +17,11 @@ class CoordinatorAgent:
         model_name = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
         
         if api_key:
+            model_id = model_name if model_name.startswith("openai/") else f"openai/{model_name}"
             try:
+                logger.info(f"Initializing LLM with model: {model_id}")
                 self.llm = LLM(
-                    model=f"openai/{model_name}",
+                    model=model_id,
                     base_url="https://api.groq.com/openai/v1",
                     api_key=api_key,
                     temperature=0.0

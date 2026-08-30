@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Mail, Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import Button from '../components/shared/Button';
@@ -86,6 +87,7 @@ const Login = () => {
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
+              icon={Mail}
               required
             />
 
@@ -96,6 +98,7 @@ const Login = () => {
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter your password"
+              icon={Lock}
               required
             />
 

@@ -10,21 +10,25 @@ const Input = ({
   placeholder = '', 
   error = '', 
   required = false,
-  className = ''
+  className = '',
+  icon: Icon
 }) => {
   return (
     <div className="form-group">
       {label && <label htmlFor={name}>{label} {required && <span className="required">*</span>}</label>}
-      <input
-        type={type}
-        id={name}
-        name={name}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        required={required}
-        className={`input ${error ? 'input-error' : ''} ${className}`}
-      />
+      <div className="input-wrapper">
+        {Icon && <span className="input-icon"><Icon size={18} /></span>}
+        <input
+          type={type}
+          id={name}
+          name={name}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          required={required}
+          className={`input ${error ? 'input-error' : ''} ${Icon ? 'input-with-icon' : ''} ${className}`}
+        />
+      </div>
       {error && <span className="error-text">{error}</span>}
     </div>
   );

@@ -68,6 +68,9 @@ def generate_llm_response(
     """
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     target_model = (model or os.getenv("GROQ_MODEL") or DEFAULT_GROQ_MODEL).strip()
+    # Strip Litellm provider prefix if present, as Groq SDK doesn't expect it
+    if target_model.startswith("openai/"):
+        target_model = target_model[7:]
 
     # Construct messages array if not supplied directly
     if messages is not None:
